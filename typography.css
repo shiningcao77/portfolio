@@ -60,3 +60,8 @@ html[data-theme="light"] .scene-home .archive-tabs a:hover{background:#eee7df;co
 html[data-theme="light"] .scene-home a:focus-visible,html[data-theme="light"] .scene-home button:focus-visible{outline-color:#222}
 /* Let the two longer case summaries determine their own text row height. */
 .scene-home .synthetic-uat-card .case-front,.scene-home .emmys-card .case-front{grid-template-rows:minmax(140px,1fr) auto}
+/* Stack the About heading above the biography at every screen size. */
+.scene-home #about{grid-template-columns:minmax(0,1fr);gap:24px}
+.scene-home #about>div{min-width:0}
+.scene-home #about>div:last-child{max-width:78ch}
+.scene-home .desk-controls{justify-content:flex-end}
