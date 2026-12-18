@@ -1,0 +1,34 @@
+/* Persona Testing case-specific reading and evidence layout; preserve the archive theme. */
+.persona-testing-case .case-section p:not(.label),.persona-testing-case .case-section li,.persona-testing-case .case-meta dd,.persona-testing-case .case-hero .lede,.persona-testing-case figcaption,.persona-testing-metrics span,.persona-testing-chart,.persona-testing-process span{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+.persona-testing-case .case-section p:not(.label),.persona-testing-case .case-section li{font-size:17px}
+.persona-testing-case .case-meta{gap:18px}
+.persona-testing-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.persona-testing-metrics>div{border:1px solid #a89a87;background:#ebe6dc;padding:20px 16px;border-radius:4px;display:flex;flex-direction:column;gap:8px}
+.persona-testing-metrics strong{font-size:38px;font-weight:400;line-height:1;color:#354d58}
+.persona-testing-metrics span{font-size:14px;color:#554d44}
+.persona-testing-case .persona-testing-shot{margin:20px 0 28px;padding:10px;background:#efece5;border:1px solid #a89a87}
+.persona-testing-case .persona-testing-shot a{display:block}
+.persona-testing-case .persona-testing-shot img{max-height:none;display:block;width:100%;height:auto;object-fit:contain;background:#fff}
+.persona-testing-case .persona-testing-shot figcaption{margin-top:10px;color:#665a4e;font-size:13px;line-height:1.5}
+.persona-testing-case .persona-testing-hero-visual img{max-height:none}
+.persona-testing-contribution,.persona-testing-chart,.persona-testing-callout{border:1px solid #a89a87;border-radius:4px;background:#ede9df;padding:22px;margin:24px 0}
+.persona-testing-callout{border-left:4px solid #9a4036;font-size:17px;line-height:1.6}
+.persona-testing-callout strong{font-size:21px}
+.persona-testing-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.persona-testing-process>div{border-top:2px solid #7c8d88;padding:12px 2px;display:flex;flex-direction:column;gap:8px}
+.persona-testing-process strong{font-size:19px}.persona-testing-process span{font-size:14px}
+.persona-testing-chart-title{font-weight:600;margin-bottom:14px;font-size:16px}
+.persona-testing-bar{display:flex;gap:4px;height:64px;border-radius:4px;overflow:hidden}
+.persona-testing-bar span{display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}
+.persona-testing-bar .direct,.persona-testing-chart-key .direct{background:#3b7668}
+.persona-testing-bar .partial,.persona-testing-chart-key .partial{background:#987241}
+.persona-testing-bar .missed,.persona-testing-chart-key .missed{background:#9c554c}
+.persona-testing-bar .think,.persona-testing-chart-key .think{background:#6f7281}
+.persona-testing-chart-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.persona-testing-chart-key>div{display:grid;grid-template-columns:12px 1fr;gap:4px 8px;align-items:start}
+.persona-testing-chart-key i{width:10px;height:10px;border-radius:2px;margin-top:6px}
+.persona-testing-chart-key span{grid-column:2;color:#51483e;font-size:14px}
+.persona-testing-case .persona-testing-note{font-size:14px!important;color:#665a4e}
+.persona-testing-decision{border-top:1px solid #a89a87;margin-top:30px;padding-top:24px}
+.persona-testing-case .persona-testing-decision h3{font-size:23px;margin:0 0 12px}
+@media(max-width:660px){.persona-testing-metrics{gap:6px}.persona-testing-metrics>div{padding:13px 8px}.persona-testing-metrics strong{font-size:30px}.persona-testing-metrics span{font-size:12px}.persona-testing-process{grid-template-columns:repeat(2,minmax(0,1fr))}.persona-testing-chart-key{grid-template-columns:1fr}.persona-testing-contribution,.persona-testing-chart,.persona-testing-callout{padding:16px}.persona-testing-case .persona-testing-shot{padding:5px}.persona-testing-case .case-section p:not(.label),.persona-testing-case .case-section li{font-size:16px}}
