@@ -73,3 +73,10 @@
 .comparison-results th{font-weight:600}
 .comparison-results-wrap:focus-visible{outline:2px solid #302b25;outline-offset:5px}
 @media(max-width:480px){.comparison-results th,.comparison-results td{padding:10px 6px}.comparison-results th:first-child{width:40%}}
+
+/* Actual mobile prototype screenshots: keep the complete screen in view. */
+.case-restructured .prototype-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px;align-items:start;margin:24px 0}
+.case-restructured .prototype-gallery .artifact{margin:0;min-width:0}
+.case-restructured .prototype-gallery img{width:auto;max-width:100%;max-height:610px;margin:auto;object-fit:contain}
+.case-restructured .prototype-gallery figcaption{text-align:center}
+@media(max-width:500px){.case-restructured .prototype-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.case-restructured .prototype-gallery figcaption{font-size:12px}}

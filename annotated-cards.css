@@ -1,0 +1,178 @@
+/* Only the original hanging case section and home dark theme are changed. */
+.scene-home{--print-stock:#f6f2ec;--print-ink:#342d29;--print-secondary:#51473e;--print-outline:#7b6c5e;--film-ink:#393530;--film-hole:#e6dfd3;--print-red:#b52c29;--print-shadow:rgba(53,40,25,.09)}
+.scene-home #work .hanging-case{height:clamp(335px,39vw,420px);min-width:0;perspective:1450px;transform-origin:50% 0;overflow:visible;transition:transform .35s cubic-bezier(.25,.75,.25,1)}
+.scene-home #work .hanging-case:nth-of-type(odd){transform:rotate(-1.5deg)}.scene-home #work .hanging-case:nth-of-type(even){transform:rotate(1.5deg)}
+.scene-home #work .hanging-case:hover,.scene-home #work .hanging-case:focus-within{transform:rotate(0deg) translateY(-3px);z-index:8}
+.print-link{display:block;width:100%;height:100%;position:relative;perspective:1450px;text-decoration:none!important;color:inherit;outline-offset:6px;cursor:pointer;isolation:auto}
+.print-turn{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.24,.76,.25,1);will-change:transform}
+.print-side{position:absolute;inset:0;background:var(--print-stock);color:var(--print-ink);border-radius:7px 10px 6px 8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:3px 4px 0 var(--print-shadow);box-sizing:border-box;padding:13px 13px 17px;overflow:hidden}
+.print-front{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:13px;transform:rotateY(0deg)}
+.print-back{display:flex;flex-direction:column;justify-content:space-between;gap:15px;padding:24px 23px 19px;transform:rotateY(180deg)}
+.print-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--print-outline);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;z-index:3;overflow:visible}
+.print-outline path{vector-effect:non-scaling-stroke}.print-outline .print-echo{stroke-width:.6;opacity:.62}
+.print-back .print-outline{stroke:var(--print-red);stroke-width:1.7}.print-back .print-echo{stroke-width:.85}
+.print-film{position:relative;min-height:0;width:100%;height:100%;padding:13px 5px;box-sizing:border-box;background:var(--film-ink);border:1px solid var(--print-outline);border-radius:2px 4px 2px 3px;overflow:hidden;isolation:isolate}
+.print-film:before,.print-film:after{content:'';position:absolute;left:5px;right:5px;height:6px;background:repeating-linear-gradient(90deg,transparent 0 4px,var(--film-hole) 4px 12px,transparent 12px 18px);opacity:.9;pointer-events:none}.print-film:before{top:3px;transform:skewX(-2deg)}.print-film:after{bottom:3px;transform:skewX(2deg)}
+.print-image{width:100%;height:100%;overflow:hidden;min-height:0;background:var(--print-stock);border:1px solid var(--print-outline)}.print-image img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;max-width:none}
+.synthetic-uat-card .print-image img,.cornell-card .print-image img,.petmagotchi-card .print-image img{object-position:left top}
+.print-copy,.print-back-copy{min-width:0;position:relative}.print-copy{padding:1px 5px 1px}
+.print-copy h2,.print-back-copy h2{font:400 clamp(21px,2.1vw,31px)/1.16 'Special Elite','Courier New',monospace!important;letter-spacing:-.035em;color:var(--print-ink)!important;margin:0 0 9px}
+.print-copy p,.print-back-copy p{font:400 clamp(14px,1.3vw,16px)/1.45 'Courier New',monospace!important;color:var(--print-secondary)!important;letter-spacing:0;margin:0}
+.print-back-copy h2{font-size:clamp(22px,2.3vw,32px)!important;color:var(--print-red)!important;margin:0 0 11px}
+.print-back-copy .print-org{font-size:12px!important;color:var(--print-secondary)!important;margin-bottom:15px}
+.print-back-copy .print-intro{font-size:clamp(14px,1.35vw,16px)!important;line-height:1.5!important}
+.case-doodle{display:block;width:min(62%,180px);height:auto;max-height:118px;min-height:65px;align-self:center;color:var(--print-outline);margin:0 auto 3px;flex-shrink:1}.case-doodle .doodle-accent{stroke:var(--print-red)}
+.print-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover) and (pointer:fine){.print-link:hover .print-turn{transform:rotateY(180deg)}}
+.print-link:focus-visible .print-turn{transform:rotateY(180deg)}.scene-home .print-link:focus-visible{outline:2px solid var(--print-red)}
+.print-link:hover .print-back .print-outline path:first-child,.print-link:focus-visible .print-back .print-outline path:first-child{stroke-dasharray:1;animation:print-trace .7s .12s both}
+@keyframes print-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:760px){.scene-home #work .hanging-case{height:clamp(340px,82vw,395px)}.print-side{padding:12px 12px 14px}.print-back{padding:22px 19px 16px}.print-copy h2{font-size:25px!important}.print-copy p{font-size:15px!important}.print-back-copy h2{font-size:27px!important}.print-back-copy .print-intro{font-size:15px!important}.case-doodle{width:min(62%,172px);max-height:100px}}
+@media(prefers-reduced-motion:reduce){.print-turn{transition:none!important}.print-link:hover .print-back .print-outline path:first-child,.print-link:focus-visible .print-back .print-outline path:first-child{animation:none!important;stroke-dashoffset:0}}
+/* Safelight washes on the original desk. No content or spatial changes. */
+html[data-theme="dark"] .scene-home{--desk-paper:#111113;--page-stock:#111113;--paper:#111113;--ink:#eae8e3;--muted:#9e9c98;--sketch-stock:#1a1a1d;--sketch-ink:#70605d;--reading-ink:#eae8e3;--secondary-ink:#a6a09c;--print-stock:#1a1a1d;--print-ink:#eae8e3;--print-secondary:#b9b1ad;--print-outline:#8b6a64;--film-ink:#111113;--film-hole:#70645f;--print-red:#D9483B;--print-shadow:rgba(0,0,0,.3);background:radial-gradient(ellipse at 86% 6%,rgba(217,72,59,.19) 0,transparent 40%),radial-gradient(ellipse at 6% 60%,rgba(217,72,59,.1),transparent 36%),#111113;background-attachment:fixed;color:#eae8e3}
+html[data-theme="dark"] .scene-home .scene-wrap,html[data-theme="dark"] .scene-home .scene,html[data-theme="dark"] .scene-home .scene-plane{background:transparent}
+html[data-theme="dark"] .scene-home .desk-surface{background:none}
+html[data-theme="dark"] .scene-home .folder-paper{background:#1a1a1d;box-shadow:0 0 38px rgba(217,72,59,.055)}
+html[data-theme="dark"] .scene-home .folder-pages,html[data-theme="dark"] .scene-home .folder-label,html[data-theme="dark"] .scene-home .archive-tabs a{background:#1a1a1d;border-color:#665653;color:#d9483b}
+html[data-theme="dark"] .scene-home .folder-header{border-color:#493b39}
+html[data-theme="dark"] .scene-home .folder-header h1,html[data-theme="dark"] .scene-home .folder-header h1 em{color:#D9483B}
+html[data-theme="dark"] .scene-home .ink-investigator g{stroke:#eae8e3}
+html[data-theme="dark"] .scene-home .ink-investigator path[fill="#171717"]{fill:#eae8e3}
+html[data-theme="dark"] .scene-home .ink-investigator ellipse{fill:#1a1a1d}
+html[data-theme="dark"] .scene-home .ink-investigator path[fill="white"]{fill:#1a1a1d}
+html[data-theme="dark"] .scene-home .annotation{fill:#b9948f}
+html[data-theme="dark"] .scene-home .theme-toggle,html[data-theme="dark"] .scene-home .motion-toggle{background:#1a1a1d;border-color:#665653;color:#eae8e3}
+html[data-theme="dark"] .scene-home .clothes-peg{background:#78564e;border-color:#aa8175}
+html[data-theme="dark"] .scene-home .case-rope path{stroke:#a7756c}html[data-theme="dark"] .scene-home .case-rope circle{fill:#a7756c}html[data-theme="dark"] .scene-home .hanging-case:nth-of-type(n+5)::before{border-color:#a7756c}
+html[data-theme="dark"] .scene-home .print-image img{filter:brightness(.9);transition:filter .25s}
+
+/* V14: photographic prints, with a fine irregular ink outline instead of sprocket holes. */
+.print-film{padding:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.print-film::before,.print-film::after{display:none;content:none}
+.print-image{border:1px solid var(--print-outline);border-radius:2px 3px 1px 2px}
+.print-front{gap:15px}
+.editorial-sketch{width:min(83%,290px);height:auto;max-height:147px;min-height:70px;color:var(--print-secondary);opacity:.92;margin:0 auto 3px}
+.editorial-sketch .sketch-fine{stroke-width:.75;opacity:.86}
+.editorial-sketch .doodle-accent{stroke-width:1.25}
+@media(max-width:760px){.editorial-sketch{width:min(82%,245px);max-height:118px;min-height:60px}}
+
+/* V15: daylight counterpart to the darkroom. Cool ambient shadows, warm window light,
+   and lifted photographic paper; all layout and motion remain unchanged. */
+html[data-theme="light"] .scene-home{
+  --desk-paper:#e4e0da;--page-stock:#e4e0da;--paper:#e4e0da;
+  --sketch-stock:#fbf9f4;--print-stock:#fbf9f4;
+  background:
+    radial-gradient(ellipse 65% 72% at 88% 7%,rgba(255,250,229,.88) 0%,rgba(255,246,223,.34) 40%,transparent 72%),
+    radial-gradient(ellipse 70% 80% at 1% 80%,rgba(130,139,148,.20) 0%,transparent 75%),
+    linear-gradient(126deg,rgba(115,110,107,.13) 0%,rgba(115,110,107,.03) 22%,transparent 36%,rgba(255,255,255,.42) 53%,rgba(255,255,255,.08) 58%,transparent 78%),
+    #e4e0da;
+  background-attachment:fixed;
+}
+html[data-theme="light"] .scene-home .scene-wrap,
+html[data-theme="light"] .scene-home .scene,
+html[data-theme="light"] .scene-home .scene-plane,
+html[data-theme="light"] .scene-home .desk-controls{background:transparent}
+html[data-theme="light"] .scene-home .desk-surface{background:none;box-shadow:none}
+html[data-theme="light"] .scene-home .folder-paper{
+  background:linear-gradient(148deg,#fffdf7 0%,#faf7f0 54%,#f3efe9 100%);
+  box-shadow:0 2px 3px rgba(62,54,46,.08),-9px 22px 36px rgba(65,59,53,.17),-20px 48px 72px rgba(65,59,53,.065),inset 0 1px 1px rgba(255,255,255,.8);
+}
+html[data-theme="light"] .scene-home .folder-pages,
+html[data-theme="light"] .scene-home .folder-label,
+html[data-theme="light"] .scene-home .archive-tabs a{background:linear-gradient(145deg,#f1ede4,#e7e1d8);box-shadow:-2px 5px 10px rgba(62,54,46,.085)}
+html[data-theme="light"] .scene-home .archive-tabs a:hover{background:#f8e7e1}
+html[data-theme="light"] .scene-home .print-side{
+  background:linear-gradient(153deg,#fffdf7 0%,#fbf9f4 60%,#f0ece5 100%);
+  box-shadow:-2px 3px 0 rgba(89,79,68,.09),-6px 12px 18px rgba(66,58,53,.14),-13px 28px 32px rgba(66,58,53,.065),inset 0 1px 0 rgba(255,255,255,.88);
+}
+html[data-theme="light"] .scene-home .print-back{
+  background:linear-gradient(145deg,#fffdf7,#f8f5ef 66%,#f1ede7);
+  box-shadow:-4px 7px 13px rgba(68,57,50,.12),-10px 24px 40px rgba(68,57,50,.11);
+}
+html[data-theme="light"] .scene-home .clothes-peg{
+  background:linear-gradient(90deg,#c4b6a4,#d9ccbb 50%,#ac9b86);
+  box-shadow:-2px 3px 4px rgba(68,57,50,.20);
+}
+html[data-theme="light"] .scene-home .about{
+  background:linear-gradient(150deg,rgba(255,253,247,.84),rgba(249,246,240,.68) 65%,rgba(239,235,229,.75));
+  box-shadow:-6px 16px 32px rgba(66,58,53,.09),inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-theme="light"] .scene-home .theme-toggle{
+  background:#fbf9f4;box-shadow:0 3px 10px rgba(65,59,53,.08);
+}
+@media(max-width:760px){
+  html[data-theme="light"] .scene-home{background-attachment:scroll}
+  html[data-theme="light"] .scene-home .folder-paper{box-shadow:0 2px 3px rgba(62,54,46,.08),-5px 11px 24px rgba(65,59,53,.14)}
+  html[data-theme="light"] .scene-home .print-side{box-shadow:-2px 3px 0 rgba(89,79,68,.08),-4px 9px 16px rgba(66,58,53,.13)}
+}
+
+/* V17 / neutral instant-photo paper. The print itself has no drawn frame. */
+html[data-theme="light"] .scene-home{
+  --desk-paper:#e7e8e8;--page-stock:#e7e8e8;--paper:#e7e8e8;
+  --sketch-stock:#fbfaf7;--print-stock:#fbfaf7;
+  background:radial-gradient(ellipse 75% 75% at 83% 7%,#f5f5f4 0%,rgba(250,250,249,.5) 34%,transparent 76%),#e3e5e5;
+  background-attachment:fixed;
+}
+html[data-theme="light"] .scene-home .folder-paper{
+  background:linear-gradient(145deg,#fdfcf9,#f8f7f3);
+  box-shadow:0 2px 3px rgba(43,46,48,.06),0 13px 25px rgba(43,46,48,.11);
+}
+html[data-theme="light"] .scene-home .folder-pages,
+html[data-theme="light"] .scene-home .folder-label,
+html[data-theme="light"] .scene-home .archive-tabs a{
+  background:linear-gradient(145deg,#efefeb,#e5e6e4);
+  box-shadow:0 3px 6px rgba(43,46,48,.06);
+}
+.scene-home #work .print-front{
+  padding:19px 19px 20px;gap:17px;
+  grid-template-rows:minmax(0,1fr) minmax(78px,auto);
+  border-radius:2px 3px 2px 2px;
+}
+.scene-home #work .print-front .print-outline{display:none}
+.scene-home #work .print-image{border:none;border-radius:0}
+.scene-home #work .print-copy{padding:1px 2px 0}
+.scene-home #work .print-copy h2{margin:0 0 8px}
+html[data-theme="light"] .scene-home #work .print-front{
+  background:#fbfaf7;
+  box-shadow:0 2px 4px rgba(39,43,46,.10),0 9px 22px rgba(43,46,48,.12);
+}
+html[data-theme="light"] .scene-home #work .print-back{
+  background:#fbfaf7;
+  box-shadow:0 2px 4px rgba(39,43,46,.10),0 9px 22px rgba(43,46,48,.12);
+}
+html[data-theme="dark"] .scene-home #work .print-front{
+  background:#222224;
+  box-shadow:0 2px 5px #0005,0 10px 24px #0003;
+}
+html[data-theme="dark"] .scene-home #work .print-back{background:#1d1d20}
+html[data-theme="light"] .scene-home #work .clothes-peg{
+  background:linear-gradient(90deg,#bcb9b2,#d7d3c9 50%,#aba8a1);
+  border-color:#9d9990;
+  box-shadow:0 2px 4px rgba(43,46,48,.15);
+}
+html[data-theme="light"] .scene-home .about{
+  background:#f8f8f5;box-shadow:0 5px 18px rgba(43,46,48,.065);
+}
+@media(max-width:760px){
+  html[data-theme="light"] .scene-home{background-attachment:scroll}
+  .scene-home #work .print-front{padding:14px 14px 16px;gap:13px;grid-template-rows:minmax(0,1fr) minmax(76px,auto)}
+}
+
+/* V18: a fine, irregular ink perimeter around the instant-print paper;
+   the photo stays entirely unframed. Notebook-margin art is an original transparent raster. */
+.scene-home #work .print-front{border-radius:5px 8px 4px 6px}
+.scene-home #work .print-front .print-outline{display:block;stroke:#8c8880;stroke-width:1.1}
+.scene-home #work .print-front .print-outline .print-echo{stroke-width:.55;opacity:.4}
+html[data-theme="dark"] .scene-home #work .print-front .print-outline{stroke:#827b75;opacity:.85}
+.scene-home #work .print-image{border:0}
+.scene-home #work .generated-sketch{
+  width:min(90%,340px);height:clamp(115px,17vw,180px);min-height:0;max-height:180px;
+  object-fit:contain;object-position:center;display:block;align-self:center;
+  margin:auto auto 0;opacity:1;filter:url(#black-pen);
+}
+html[data-theme="dark"] .scene-home #work .generated-sketch{filter:url(#white-pen)}
+@media(max-width:760px){.scene-home #work .generated-sketch{width:min(85%,255px);height:140px;max-height:140px}}
+
+/* Actual prototype covers, centered within the existing unframed photos. */
+.scene-home #work .cornell-card .print-image img,.scene-home #work .petmagotchi-card .print-image img{object-position:center}
