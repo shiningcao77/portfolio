@@ -7,7 +7,7 @@ html[data-theme="light"] .scene-home{--sketch-stock:#f6f2ec;--sketch-ink:#7b6c5e
 .sketch-outline path{vector-effect:non-scaling-stroke}
 .sketch-line{stroke-width:1.4;animation:ink-wander 2.4s steps(3,end) infinite alternate}
 .sketch-echo{stroke-width:.8;opacity:.3;animation:ink-wander 3.2s steps(2,end) infinite alternate-reverse}
-.scene-home .folder-paper>:not(.sketch-outline):not(.ink-investigator),.scene-home .about>div{position:relative;z-index:1}
+.scene-home .folder-paper>:not(.sketch-outline):not(.ink-investigator):not(.evidence-tab-arrows),.scene-home .about>div{position:relative;z-index:1}
 .scene-home .about .sketch-outline{transform:rotate(-.15deg)}
 @keyframes ink-wander{0%{transform:translate(-.25px,.2px)}50%{transform:translate(.3px,-.25px)}100%{transform:translate(-.15px,-.1px)}}
 

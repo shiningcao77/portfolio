@@ -141,3 +141,54 @@ if (dock && caseFolder) {
     new ResizeObserver(alignDockWithFolder).observe(caseFolder);
   }
 }
+
+
+// Connect the investigator's note to the five real archive tabs, including on small screens.
+{
+  const arrows = document.querySelector('.evidence-tab-arrows');
+  const note = document.querySelector('.ink-investigator .annotation');
+  const tabLinks = Array.from(document.querySelectorAll('.archive-tabs a'));
+  if (arrows && note && tabLinks.length === 5) {
+    const strokes = Array.from(arrows.querySelectorAll('path'));
+    const paper = arrows.parentElement;
+    function positionEvidenceArrows() {
+      const noteRect = note.getBoundingClientRect();
+      if (!noteRect.width || !paper.clientWidth || !paper.clientHeight) return;
+      arrows.setAttribute('viewBox', '0 0 ' + paper.clientWidth + ' ' + paper.clientHeight);
+      const matrix = arrows.getScreenCTM();
+      if (!matrix) return;
+      const inv = matrix.inverse();
+      const local = (x, y) => new DOMPoint(x, y).matrixTransform(inv);
+      const firstTab = tabLinks[0].getBoundingClientRect();
+      const startX = Math.min(noteRect.right + 6, firstTab.left - 28);
+      const startY = noteRect.top + noteRect.height * .55;
+      strokes.forEach((path, index) => {
+        const tab = tabLinks[index].getBoundingClientRect();
+        const a = local(startX, startY + (index - 2) * 5);
+        const b = local(tab.left - 5, tab.top + tab.height * .5);
+        const width = Math.max(12, b.x - a.x);
+        const wing = 6;
+        const wiggle = index % 2 ? 2 : -2;
+        path.setAttribute('d', [
+          'M', a.x, a.y,
+          'C', a.x + width * .52, a.y + (b.y-a.y)*.1 + wiggle,
+          b.x - width * .42, b.y + wiggle, b.x, b.y,
+          'M', b.x - wing - 1, b.y - wing,
+          'Q', b.x - 2, b.y - 2, b.x, b.y,
+          'Q', b.x - 4, b.y + 2, b.x - wing, b.y + wing
+        ].join(' '));
+      });
+      arrows.classList.add('is-ready');
+    }
+    const refresh = () => requestAnimationFrame(positionEvidenceArrows);
+    refresh();
+    window.addEventListener('resize', refresh, {passive:true});
+    window.addEventListener('pageshow', refresh);
+    if (document.fonts) document.fonts.ready.then(refresh);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(refresh);
+      observer.observe(paper);
+      observer.observe(document.querySelector('.archive-tabs'));
+    }
+  }
+}
