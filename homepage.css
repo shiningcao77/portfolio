@@ -246,3 +246,16 @@ html[data-theme="dark"] .scene-home .evidence-tab-arrows{color:#f06b63}
 @keyframes evidence-tab-draw{to{stroke-dashoffset:0}}
 
 .scene-home .scene.motion-paused .evidence-tab-arrows.is-ready path{stroke-dashoffset:0;animation:none!important}
+
+/* Follow the evidence: hover the note to redraw, or follow one arrow to a tab. */
+.scene-home .ink-investigator .annotation{pointer-events:all}
+.scene-home .evidence-tab-arrows.has-active path:not(.is-active){opacity:.24}
+.scene-home .evidence-tab-arrows path.is-active{stroke-width:2.5;opacity:1}
+.scene-home .evidence-tab-arrows .evidence-ink-dot{fill:currentColor;stroke:none;opacity:0;pointer-events:none}
+.scene-home .evidence-tab-arrows .evidence-ink-dot.is-tracing{opacity:1}
+.scene-home .archive-tabs a.is-evidence-active{border-color:#b02a20}
+html[data-theme="dark"] .scene-home .archive-tabs a.is-evidence-active{border-color:#f06b63}
+@media(prefers-reduced-motion:no-preference){.scene-home .evidence-tab-arrows path{transition:opacity .18s ease,stroke-width .18s ease}}
+/* Keep the selected arrow's final stretch clear of its project-name tooltip. */
+.scene-home .archive-tabs a.is-evidence-active::after{top:calc(50% + 23px)}
+.scene-home .archive-tabs a.is-evidence-active:nth-child(-n+2)::after{top:calc(50% - 23px)}

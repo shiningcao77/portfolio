@@ -12,12 +12,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderTheme() {
     const isLight = archiveTheme === 'light';
     document.documentElement.dataset.theme = archiveTheme;
+    if (!toggle) return;
     toggle.textContent = isLight ? 'Dark mode' : 'Light mode';
     toggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     toggle.setAttribute('aria-pressed', String(isLight));
-    themeColor.content = isLight ? '#e9e5df' : '#292522';
+    if (themeColor) themeColor.content = isLight ? '#fbfaf7' : '#111113';
   }
 
+  if (!toggle) return;
   toggle.addEventListener('click', () => {
     archiveTheme = archiveTheme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('archive-theme', archiveTheme); } catch {}

@@ -151,6 +151,57 @@ if (dock && caseFolder) {
   if (arrows && note && tabLinks.length === 5) {
     const strokes = Array.from(arrows.querySelectorAll('path'));
     const paper = arrows.parentElement;
+    const curves = [];
+    const inkDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    inkDot.setAttribute('class', 'evidence-ink-dot');
+    inkDot.setAttribute('r', '3');
+    arrows.appendChild(inkDot);
+    let hovered = -1, focused = -1, active = -1, traceFrame = 0;
+    const motionAllowed = () => !reducedMotion.matches && !scene.classList.contains('motion-paused');
+    function stopTrace() {
+      cancelAnimationFrame(traceFrame);
+      inkDot.classList.remove('is-tracing');
+    }
+    function traceArrow(index) {
+      stopTrace();
+      if (!motionAllowed() || !curves[index]) return;
+      const [a, c1, c2, b] = curves[index];
+      let started;
+      const step = (now) => {
+        if (active !== index || !motionAllowed()) { stopTrace(); return; }
+        if (started === undefined) started = now;
+        const t = Math.min((now - started) / 600, 1);
+        const u = 1-t;
+        const point = axis => u*u*u*a[axis] + 3*u*u*t*c1[axis] + 3*u*t*t*c2[axis] + t*t*t*b[axis];
+        inkDot.setAttribute('cx', point('x'));
+        inkDot.setAttribute('cy', point('y'));
+        inkDot.classList.add('is-tracing');
+        if (t < 1) traceFrame = requestAnimationFrame(step);
+        else inkDot.classList.remove('is-tracing');
+      };
+      traceFrame = requestAnimationFrame(step);
+    }
+    function highlightArrow() {
+      const next = hovered !== -1 ? hovered : focused;
+      if (next === active) return;
+      active = next;
+      arrows.classList.toggle('has-active', active !== -1);
+      strokes.forEach((stroke, i) => stroke.classList.toggle('is-active', i === active));
+      tabLinks.forEach((link, i) => link.classList.toggle('is-evidence-active', i === active));
+      if (active !== -1) traceArrow(active); else stopTrace();
+    }
+    tabLinks.forEach((link, index) => {
+      link.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { hovered = index; highlightArrow(); } });
+      link.addEventListener('pointerleave', () => { hovered = -1; highlightArrow(); });
+      link.addEventListener('focus', () => { focused = index; highlightArrow(); });
+      link.addEventListener('blur', () => { focused = -1; highlightArrow(); });
+    });
+    note.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch' || !motionAllowed()) return;
+      stopTrace();
+      arrows.classList.remove('is-ready');
+      requestAnimationFrame(() => requestAnimationFrame(() => arrows.classList.add('is-ready')));
+    });
     function positionEvidenceArrows() {
       const noteRect = note.getBoundingClientRect();
       if (!noteRect.width || !paper.clientWidth || !paper.clientHeight) return;
@@ -169,10 +220,13 @@ if (dock && caseFolder) {
         const width = Math.max(12, b.x - a.x);
         const wing = 6;
         const wiggle = index % 2 ? 2 : -2;
+        const c1 = {x:a.x + width * .52, y:a.y + (b.y-a.y)*.1 + wiggle};
+        const c2 = {x:b.x - width * .42, y:b.y + wiggle};
+        curves[index] = [a,c1,c2,b];
         path.setAttribute('d', [
           'M', a.x, a.y,
-          'C', a.x + width * .52, a.y + (b.y-a.y)*.1 + wiggle,
-          b.x - width * .42, b.y + wiggle, b.x, b.y,
+          'C', c1.x, c1.y,
+          c2.x, c2.y, b.x, b.y,
           'M', b.x - wing - 1, b.y - wing,
           'Q', b.x - 2, b.y - 2, b.x, b.y,
           'Q', b.x - 4, b.y + 2, b.x - wing, b.y + wing
